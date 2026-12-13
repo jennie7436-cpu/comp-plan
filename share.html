@@ -35,6 +35,15 @@ details summary{font-weight:700;cursor:pointer}
 .guide b{color:var(--ink)}
 svg text{font-family:Pretendard,"Malgun Gothic",sans-serif}
 h3.sec{font-size:20px;margin:34px 0 10px}
+.chartbox{background:#fff;border-radius:22px;padding:16px 0 12px;margin:12px 0;box-shadow:0 8px 28px rgba(50,40,30,.07)}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 12px}
+.scrollx svg{min-width:660px;display:block}
+.hint{font-size:12.5px;color:var(--sub);text-align:center;margin:6px 0 0}
+.read{list-style:none;padding:0;margin:12px 0}
+.read li{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;border-left:5px solid var(--c);font-size:15.5px}
+.seed{background:#eef5ea;border-radius:16px;padding:14px 16px;font-size:15.5px;margin:10px 0}
+.caution{background:#fff7e8;border:1px solid #f3d9a6;border-radius:16px;padding:14px 16px;font-size:14px;margin:10px 0}
+
 </style>
 </head>
 <body>
@@ -124,6 +133,20 @@ h3.sec{font-size:20px;margin:34px 0 10px}
     </ol>
   </div>
 
+  <h3 class="sec">직급이 오를수록, 수당의 모양이 바뀌어요</h3>
+  <p style="margin:0 0 6px;font-size:15.5px">도테라가 공개한 직급별 수익 공시자료예요. 색 띠가 어떤 수당인지 보면 이 사업의 구조가 한눈에 보여요.</p>
+  <div class="chartbox">
+    <div class="scrollx" id="disc"></div>
+    <p class="hint">📱 휴대폰에서는 그래프를 옆으로 밀어 보세요 →</p>
+  </div>
+  <ul class="read">
+    <li style="--c:var(--fs)"><b>처음 (엘리트~프리미어)</b>: 소개 수당(패스트 스타트)과 팀 구조 보너스(파워 오브 쓰리)가 대부분이에요. 빨리 들어오지만 크게 늘지는 않아요.</li>
+    <li style="--c:var(--uni)"><b>성장 (실버~골드)</b>: 팀이 매달 다시 쓰는 제품에서 나오는 <b>유니레벨</b>이 두꺼워지기 시작해요.</li>
+    <li style="--c:var(--pool)"><b>리더 (플래티넘~)</b>: 전 세계 매출을 나누는 <b>풀 보너스</b>가 가장 크게 늘어나요.</li>
+  </ul>
+  <div class="seed">🌱 <b>그래도 출발점은 언제나 "신규"예요.</b> 패스트 스타트가 생길 신규 회원이 있어야 유니레벨도 생겨요. 오늘의 신규 회원이 매달 제품을 쓰는 팀이 되고, 그 팀에서 리더가 나와요.</div>
+  <div class="caution">⚠️ <b>꼭 함께 봐 주세요</b><br>· 금액은 <b>그 직급을 달성한 사람들의 월평균</b>이에요. 모든 회원의 평균이 아니며, 개인 수익을 <b>보장하지 않아요</b>.<br>· 아래 숫자는 그 직급을 달성하기까지 걸린 <b>평균 개월 수</b>예요(예: 실버 18개월). 몇 년에 걸쳐 쌓는 사업이에요.<br>· 달러($) 기준 공시자료예요. 한국 회원의 평균은 도테라코리아 <a href="https://media.doterra.com/kr/ko/flyers/2024_sponsorship_sale.pdf" target="_blank" rel="noopener">평균 후원수당 공지</a>에서 확인할 수 있어요.</div>
+
   <h3 class="sec">자주 묻는 질문</h3>
   <details><summary>꼭 사업을 해야 하나요?</summary><p>아니요. 제품만 좋아서 쓰는 분도 많아요(우수 회원). 사업을 원할 때 사업자 회원으로 시작하면 되고, 언제든 바꿀 수 있어요.</p></details>
   <details><summary>매달 사야 하나요?</summary><p>의무는 아니에요. 다만 매달 자동 주문(LRP)을 하면 포인트 적립(최대 30%)이나 5% 할인 같은 혜택이 있고, 대부분의 보너스가 '내 100PV 정기 주문'을 조건으로 해요.</p></details>
@@ -135,6 +158,40 @@ h3.sec{font-size:20px;margin:34px 0 10px}
   <p class="note">· 도테라코리아 2026 보상플랜 가이드를 바탕으로 이해하기 쉽게 정리한 개인 안내 자료이며, 회사 공식 문서가 아니에요. 정확한 조건은 <a href="https://media.doterra.com/kr/ko/flyers/2026-compensation-plan.pdf" target="_blank" rel="noopener">공식 보상플랜 가이드</a>를 기준으로 해요.<br>· "배당", "수당" 등의 비유는 이해를 돕기 위한 표현이며 투자 상품이 아니에요.<br>· 수당은 개인의 활동과 실적에 따라 다르며, 수익을 보장하지 않아요.</p>
 </div>
 <script>
+function discSvg(){
+  const ranks=[['E','엘리트','3,000 OV · 15명 이상 등록','$304',3,'#c8c43a'],['P','프리미어','이그제큐티브 2레그','$742',6,'#e0694f'],['S','실버','엘리트 3레그','$2,198',18,'#8b8b8b'],['G','골드','프리미어 3레그','$4,781',27,'#e3a531'],['PL','플래티넘','실버 3레그','$9,392',37,'#222'],['D','다이아몬드','실버 4레그','$16,733',42,'#3fa79b'],['BD','블루 다이아몬드','골드 5레그','$37,758',58,'#2c62a8'],['PD','프레지덴셜 다이아몬드','플래티넘 6레그','$110,083',71,'#7a3fa0']];
+  const W=900,H=492,x0=60,x1=870,yb=400;
+  const xs=ranks.map((r,i)=>x0+70+i*((x1-x0-90)/7));
+  const lay=[ /* fs, po3, uni, pool thickness at each rank (conceptual) */
+    [8,8,9,10,10,11,11,12],[10,12,14,14,15,15,16,16],[8,22,45,70,95,110,140,170],[0,0,10,30,60,90,140,200]];
+  const cols=['#8e6bbf','#2f9fb3','#7cc47c','#f2b06a'];const names=['패스트 스타트','파워 오브 쓰리','유니레벨','리더십·풀 보너스'];
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="도테라 수익 공시자료 개념도">';
+  let base=xs.map(()=>yb);
+  const lead='M'+x0+','+yb+' L'+xs[0]+','+yb;
+  lay.forEach((L,k)=>{
+    const topY=base.map((b,i)=>b-L[i]*0.62);
+    let d='M'+x0+','+(base[0])+' ';
+    xs.forEach((x,i)=>{d+='L'+x+','+topY[i]+' '});
+    d+='L'+x1+','+topY[7]+' L'+x1+','+base[7]+' ';
+    for(let i=7;i>=0;i--) d+='L'+xs[i]+','+base[i]+' ';
+    d+='L'+x0+','+base[0]+'Z';
+    s+='<path d="'+d+'" fill="'+cols[k]+'" opacity=".92"/>';
+    base=topY;
+  });
+  s+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#999"/>';
+  xs.forEach((x,i)=>{const r=ranks[i];const ty=base[i]-24-(i%2)*0;
+    s+='<line x1="'+x+'" y1="'+(base[i]-4)+'" x2="'+x+'" y2="'+yb+'" stroke="#fff" stroke-dasharray="3 3" opacity=".8"/>';
+    s+='<text x="'+x+'" y="'+(yb+22)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#2a2a33">'+r[4]+'</text>';
+    const by=Math.max(80,Math.min(base[i]-70, 330));
+    s+='<rect x="'+(x-22)+'" y="'+by+'" width="44" height="34" rx="7" fill="'+r[5]+'"/><text x="'+x+'" y="'+(by+23)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">'+r[0]+'</text>';
+    s+='<text x="'+x+'" y="'+(by+52)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#2a2a33">'+r[3]+'<tspan font-size="11" font-weight="600">/월</tspan></text>';
+  });
+  s+='<text x="'+((x0+x1)/2)+'" y="'+(yb+44)+'" font-size="12.5" fill="#6b6b78" text-anchor="middle">▲ 그 직급을 달성하기까지 걸린 평균 개월 수</text>';
+  names.forEach((n,k)=>{s+='<rect x="'+(70+k*180)+'" y="467" width="14" height="14" rx="3" fill="'+cols[k]+'"/><text x="'+(90+k*180)+'" y="479" font-size="13" font-weight="700" fill="#2a2a33">'+n+'</text>'});
+  s+='<text x="'+x0+'" y="40" font-size="20" font-weight="800" fill="#5b3f86">도테라 수익 공시자료</text><text x="'+x0+'" y="62" font-size="13" fill="#d64545" font-weight="700">플래티넘 이상: 전 세계 매출에 대한 이익 배분(풀)이 크게 늘어나요</text>';
+  return s+'</svg>';
+}
+document.getElementById('disc').innerHTML=discSvg();
 const n=new URLSearchParams(location.search).get('n');
 if(n){document.getElementById('guide').innerHTML='궁금한 점은 안내해 드린 <b></b> 님께 편하게 물어봐 주세요 😊';document.querySelector('#guide b').textContent=n.slice(0,20);}
 </script>
