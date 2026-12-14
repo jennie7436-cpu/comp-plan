@@ -183,10 +183,10 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     <a href="#home" data-p="home">🏠 한눈에</a>
     <a href="#fs" data-p="fs"><span class="dot" style="background:var(--fs)"></span>패스트 스타트</a>
     <a href="#po3" data-p="po3"><span class="dot" style="background:var(--po3)"></span>파워 오브 쓰리</a>
+    <a href="#calc" data-p="calc"><span class="dot" style="background:var(--po3)"></span>🧮 내 파워오브쓰리 점검</a>
     <a href="#uni" data-p="uni"><span class="dot" style="background:var(--uni)"></span>유니레벨</a>
     <a href="#pool" data-p="pool"><span class="dot" style="background:var(--pool)"></span>풀 보너스</a>
     <a href="#rank" data-p="rank">📈 직급·수익 공시</a>
-    <a href="#calc" data-p="calc">🧮 내 파워오브쓰리 점검</a>
     <a href="#confuse" data-p="confuse">⚠️ 헷갈림 정리</a>
     <a href="#ask" data-p="ask">❓ 질문하기</a>
     <a href="#quiz" data-p="quiz">📝 퀴즈</a>
@@ -431,7 +431,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
   <div class="say"><div class="who">이렇게 말해 보세요</div>"내가 매달 100PV를 쓰고, 내 바로 아래 팀이 합쳐서 500PV를 쓰면 1단계로 <b>5만 원</b>이 나와요. 그 팀원들이 각자 똑같은 팀을 만들면 2단계 <b>25만 원</b>, 한 번 더 이어지면 3단계 <b>125만 원</b>이에요. 함께 쓰는 구조를 튼튼하게 만들수록 커지는 보너스예요."</div>
 
   <div class="mini" id="mini-po3"></div>
-  <div class="next"><a class="btn ghost" href="#fs">← 패스트 스타트</a><a class="btn" href="#uni">다음: 유니레벨 →</a></div>
+  <div class="next"><a class="btn ghost" href="#fs">← 패스트 스타트</a><a class="btn" href="#calc" style="background:var(--po3)">🧮 내 파워오브쓰리 점검</a><a class="btn" href="#uni">다음: 유니레벨 →</a></div>
 </section>
 
 <!-- ================= UNILEVEL ================= -->
@@ -664,110 +664,156 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
 
 <!-- ================= CALC (파워 오브 쓰리 점검) ================= -->
 <section class="page" id="p-calc" style="--c:var(--po3)">
-  <span class="kicker">숫자만 넣으면 계산해요</span>
+  <span class="kicker">그림에 숫자만 넣으면 계산해요</span>
   <h1>🧮 내 파워 오브 쓰리 점검</h1>
-  <p class="lead">마이오피스에서 이번 달 숫자를 보고 넣으면, <b>어느 계정에 얼마를 채울지</b>, 그리고 <b>LRP로 채워야 하는지 일반 주문도 되는지</b> 알려 드려요. 이름·회원번호는 받지 않고, 입력한 숫자는 이 기기에만 저장돼요.</p>
+  <p class="lead">위 그림 그대로예요. <b>사람 아이콘</b>에는 그 사람의 <b>본인 LRP</b>를, <b>점선 상자(500PV 그룹)</b>에는 그 사람 바로 아래 팀의 <b>합산 PV</b>와 <b>그중 LRP</b>를 넣으세요. 어느 계정에 얼마를 채울지, 꼭 LRP여야 하는지 일반 주문도 되는지 알려 드려요. 이름·번호는 받지 않고 숫자는 이 기기에만 저장돼요.</p>
   <style>
-    #p-calc .pc-row{display:grid;grid-template-columns:1fr repeat(3,minmax(0,92px));gap:6px;align-items:center;margin:6px 0}
-    #p-calc .pc-row.head{font-size:12px;color:#777;font-weight:700}
-    #p-calc input[type=number]{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px}
-    #p-calc select{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:#fff}
-    #p-calc .pc-res{font-weight:800;margin:10px 0;padding:12px;border-radius:12px;background:#f3f4f6}
-    #p-calc .pc-todo{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin-top:10px}
-    #p-calc .pc-todo ul{margin:4px 0 0 18px;padding:0}
+    #p-calc .pc-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+    #p-calc .pc-chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;text-align:left;line-height:1.3}
+    #p-calc .pc-chip small{display:block;font-weight:600;color:#777}
+    #p-calc .pc-chip.on{border-color:var(--c);background:var(--c);color:#fff}
+    #p-calc .pc-chip.on small{color:#e8f6f8}
+    #p-calc .pc-btns{display:flex;gap:8px;flex-wrap:wrap}
+    #p-calc .pc-res{position:sticky;top:64px;z-index:3;background:#fff;border:2px solid var(--c);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+    #p-calc .pc-big{font-size:18px;font-weight:800}
+    #p-calc .pc-bar{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:8px 0}
+    #p-calc .pc-bar i{display:block;height:100%;background:var(--c);width:0;transition:width .25s}
+    #p-calc .pc-todo{margin:8px 0 0;padding:0 0 0 18px;font-size:14px}
+    #p-calc .pc-todo li{margin:3px 0}
+    #p-calc .pc-st h2{margin:0 0 4px}
+    #p-calc .pc-st .sub{color:#666;font-size:14px;margin:0 0 6px}
+    #p-calc .pc-grp{font-weight:800;color:#555;margin:18px 0 0;font-size:14px;text-align:center}
+    #p-calc .pc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+    #p-calc .pc-cols.one{grid-template-columns:minmax(0,360px);justify-content:center}
+    @media(max-width:700px){#p-calc .pc-cols{grid-template-columns:1fr}}
+    #p-calc .pc-node{text-align:center;padding:6px 4px 10px;border-radius:16px;border:2px solid transparent}
+    #p-calc .pc-node.ok{background:#f0fdf4;border-color:#bbf7d0}
+    #p-calc .pc-node.bad{background:#fff7ed;border-color:#fed7aa}
+    #p-calc .pc-me{display:flex;flex-direction:column;align-items:center;gap:2px;color:#9ca3af}
+    #p-calc .pc-node.ok .pc-me{color:#16a34a}
+    #p-calc .pc-node.bad .pc-me{color:#dc2626}
+    #p-calc .pc-me b{color:var(--ink);font-size:15px}
+    #p-calc .pc-badge{font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px;background:#e5e7eb;color:#555}
+    #p-calc .ok .pc-badge{background:#16a34a;color:#fff}
+    #p-calc .bad .pc-badge{background:#dc2626;color:#fff}
+    #p-calc label.pc-f{display:block;font-size:12px;color:#555;font-weight:700;text-align:left}
+    #p-calc .pc-me label.pc-f{width:150px;max-width:100%}
+    #p-calc input[type=number]{width:100%;margin-top:3px;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+    #p-calc .pc-line{width:2px;height:14px;background:#b9c7cc;margin:2px auto}
+    #p-calc .pc-box{position:relative;border:2px dashed #2f9fb3;border-radius:14px;padding:10px 10px 22px;margin:0 4px 14px;background:#fff}
+    #p-calc .pc-people{display:flex;justify-content:center;gap:10px;color:#2f9fb3;margin-bottom:6px}
+    #p-calc .pc-ins2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    #p-calc .pc-pill{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);background:#2f9fb3;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 14px;white-space:nowrap}
+    #p-calc .pc-note{font-size:13px;margin-top:8px;min-height:18px;text-align:center}
     #p-calc .l{color:#0f766e;font-weight:800}#p-calc .g{color:#7c3aed;font-weight:800}
-    #p-calc .ok{color:#15803d}#p-calc .no{color:#b91c1c}
-    @media(max-width:560px){#p-calc .pc-row{grid-template-columns:1fr 1fr 1fr;} #p-calc .pc-row.head>span:first-child{display:none} #p-calc .pc-row>b,#p-calc .pc-row>span.lb{grid-column:1/-1}}
+    #p-calc details{margin-top:10px;color:#555;font-size:14px}
+    #p-calc .pc-seg{position:relative;display:flex;height:12px;border-radius:8px;background:#e5e7eb;overflow:hidden;margin:10px 0 2px}
+    #p-calc .pc-seg .n{width:0;background:repeating-linear-gradient(135deg,#5fb376 0 3px,#fff 3px 5px)}
+    #p-calc .pc-seg .l{width:0;background:#5fb376}
+    #p-calc .pc-seg .tick{position:absolute;left:40%;top:0;bottom:0;border-left:2px dotted #374151}
+    #p-calc .pc-podtxt{font-size:13px;color:#555}
+    #p-calc .pc-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#666;margin-top:8px}
+    #p-calc .pc-legend i{display:inline-block;width:24px;height:10px;border-radius:6px;vertical-align:middle;margin-right:4px}
   </style>
+
   <div class="card">
-    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-      <label>목표 단계 <select id="pc-target"><option value="1">1단계 (5만 원)</option><option value="2">2단계 (25만 원)</option><option value="3">3단계 (125만 원)</option></select></label>
-      <label>이번 달 내 LRP <input type="number" id="pc-my" min="0" step="0.01" placeholder="PV" style="width:110px"> PV</label>
+    <b>① 목표 단계를 고르세요</b>
+    <div class="pc-chips" id="pc-chips">
+      <button class="pc-chip" data-t="1">1단계<small>5만 원 · 나 1곳</small></button>
+      <button class="pc-chip" data-t="2">2단계<small>25만 원 · 1+3곳</small></button>
+      <button class="pc-chip" data-t="3">3단계<small>125만 원 · 1+3+9곳</small></button>
     </div>
-    <p class="small" style="color:#777;margin:8px 0 0">한 줄 = 합격해야 하는 계정 1개예요. "그 계정의 후원 1대 팀"의 이번 달 합산 PV와 그중 LRP를 넣으세요. 이번 달에 자동 결제될 예정인 LRP가 있으면 더해서 넣으면 돼요.</p>
+    <div class="pc-btns"><button class="btn ghost sm" id="pc-demo">예시로 채워 보기</button><button class="btn ghost sm" id="pc-clear">모두 지우기</button></div>
+    <div class="pc-legend"><span><i style="background:#5fb376"></i>LRP 주문(진한 색)</span><span><i style="background:repeating-linear-gradient(135deg,#5fb376 0 3px,#fff 3px 5px);outline:1px solid #5fb376"></i>일반 주문(빗금, 최대 200PV까지 인정)</span><span><i style="background:#e5e7eb"></i>필요한 볼륨</span></div>
+    <details><summary>숫자는 어디서 보나요?</summary>마이오피스 → 상세계보에서 해당 계정의 <b>이번 달 PV</b>와 <b>LRP PV</b>를 봐요. "1대 팀"은 그 계정 바로 아래(후원 1대) 회원들의 합이에요. 이번 달 안에 자동 결제될 LRP가 있으면 더해서 넣으세요.</details>
   </div>
-  <div class="card" style="margin-top:12px">
-    <h2 style="margin-top:0">1단계 · 나</h2>
-    <div class="pc-row head"><span></span><span>본인 LRP</span><span>1대 팀 합산 PV</span><span>그중 LRP</span></div>
-    <div id="pc-s1"></div>
-  </div>
-  <div class="card" style="margin-top:12px" id="pc-c2">
-    <h2 style="margin-top:0">2단계 · 1대 3명이 각자 합격</h2>
-    <div class="pc-row head"><span></span><span>본인 LRP</span><span>1대 팀 합산 PV</span><span>그중 LRP</span></div>
-    <div id="pc-s2"></div>
-  </div>
-  <div class="card" style="margin-top:12px" id="pc-c3">
-    <h2 style="margin-top:0">3단계 · 그 아래 9명이 각자 합격</h2>
-    <div class="pc-row head"><span></span><span>본인 LRP</span><span>1대 팀 합산 PV</span><span>그중 LRP</span></div>
-    <div id="pc-s3"></div>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <div class="pc-res" id="pc-res"></div>
-    <div id="pc-todo"></div>
-    <p class="small" style="color:#777;margin:10px 0 0">합격 기준: 본인 LRP 100PV 이상 + 1대 팀 합산 500PV(그중 LRP 300PV 이상, 나머지 200PV는 일반 주문도 가능, 100PV 이상은 직접 추천 회원). 부스트(PGV)는 별도예요. 정확한 조건은 공식 가이드와 마이오피스를 기준으로 하세요.</p>
-  </div>
+
+  <div class="pc-res" id="pc-resbox"><div class="pc-big" id="pc-res"></div><div class="pc-bar"><i id="pc-barfill"></i></div></div>
+  <div class="card" id="pc-todobox" style="margin-bottom:12px"><b>채울 것</b><ul class="pc-todo" id="pc-todo"></ul></div>
+
+  <div class="card pc-st" id="pc-c1"><h2>② 1단계 · 나</h2><p class="sub">내가 매달 100PV LRP + <b>내 1대 전체</b>가 합쳐서 500Pod(일반 주문은 200PV까지만 인정 → LRP 300 이상)</p><div id="pc-s1"></div></div>
+  <div class="card pc-st" id="pc-c2" style="margin-top:12px"><h2>③ 2단계 · 내 아래 3명이 각자 합격</h2><p class="sub">내 1대 중 3명이 각자 "그 사람의 1대 전체 500Pod"를 채우면 돼요(마이오피스에서 Pod 큰 순서로 보여요)</p><div id="pc-s2"></div></div>
+  <div class="card pc-st" id="pc-c3" style="margin-top:12px"><h2>④ 3단계 · 그 아래 9명이 각자 합격</h2><p class="sub">②단계 3명 각자의 1대 중 3명(총 9명)도 같은 500Pod를 채우면 돼요</p><div id="pc-s3"></div></div>
+
+  <p class="small" style="color:#777;margin:10px 4px">합격 기준(마이오피스 파워오브쓰리 화면과 같아요): 1단계는 내 LRP 100PV 이상 + 내 1대 전체 500Pod(그중 LRP 300 이상, 일반 주문은 200PV까지 인정, 직접 추천 100PV 이상). 2·3단계는 해당 사람의 1대 전체가 각자 500Pod. 부스트(PGV)는 별도예요. 정확한 조건은 공식 가이드와 마이오피스를 기준으로 하세요.</p>
   <div class="next"><a class="btn ghost" href="#po3">← 파워 오브 쓰리 설명</a><a class="btn" href="#confuse">다음: 헷갈림 정리 →</a></div>
   <script>
   (function(){
-    var KEY='po3calc_v1', labels={1:['나'],2:['① 1대 첫째','② 1대 둘째','③ 1대 셋째'],3:['①-1','①-2','①-3','②-1','②-2','②-3','③-1','③-2','③-3']};
+    var KEY='po3calc_v1';
     var st=JSON.parse(localStorage.getItem(KEY)||'{}'); st.v=st.v||{}; st.t=st.t||'1';
+    var names={1:['나'],2:['① 첫째','② 둘째','③ 셋째'],3:['①-1','①-2','①-3','②-1','②-2','②-3','③-1','③-2','③-3']};
     function f(n){return (Math.round(n*100)/100).toLocaleString('ko-KR')}
-    function val(k){var x=parseFloat(st.v[k]); return isNaN(x)?null:x}
-    function rows(stage){
-      var h='';
-      labels[stage].forEach(function(lb,i){
-        var id=stage+'_'+i;
-        h+='<div class="pc-row"><b>'+lb+'</b>'+
-          (stage===1?'<input type="number" id="pc-my2" disabled placeholder="위에서 입력">':'<input type="number" min="0" step="0.01" data-k="'+id+'_o" placeholder="PV">')+
-          '<input type="number" min="0" step="0.01" data-k="'+id+'_p" placeholder="PV">'+
-          '<input type="number" min="0" step="0.01" data-k="'+id+'_l" placeholder="PV"></div>';
+    function num(k){var x=parseFloat(st.v[k]);return isNaN(x)?null:x}
+    function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+    function ppl(sz){return '<svg viewBox="-14 -12 28 28" width="'+sz+'" height="'+sz+'" fill="currentColor" aria-hidden="true"><circle cy="-6" r="6.5"/><path d="M-13,15 Q-13,3 0,3 Q13,3 13,15Z"/></svg>'}
+    function inp(k,lab){return '<label class="pc-f">'+lab+'<input type="number" min="0" step="0.01" inputmode="decimal" data-k="'+k+'" placeholder="PV"></label>'}
+    function node(stage,i){
+      var id=stage+'_'+i, ok=(stage===1)?'my':id+'_o';
+      return '<div class="pc-node wait" id="pci-'+id+'"><div class="pc-me">'+ppl(46)+'<b>'+names[stage][i]+'</b><span class="pc-badge">입력 대기</span>'+(stage===1?inp(ok,'내 LRP (100 이상)'):'')+'</div>'+
+        '<div class="pc-line"></div><div class="pc-box"><div class="pc-people">'+ppl(22)+ppl(22)+ppl(22)+'</div><div class="pc-ins2">'+inp(id+'_p','1대 합산 PV')+inp(id+'_l','그중 LRP')+'</div><div class="pc-seg"><span class="n"></span><span class="l"></span><i class="tick"></i></div><div class="pc-podtxt"></div><span class="pc-pill">500PV 그룹</span></div>'+
+        '<div class="pc-note"></div></div>';
+    }
+    function build(){
+      document.getElementById('pc-s1').innerHTML='<div class="pc-cols one">'+node(1,0)+'</div>';
+      var h2='<div class="pc-cols">';for(var i=0;i<3;i++)h2+=node(2,i);document.getElementById('pc-s2').innerHTML=h2+'</div>';
+      var h3='';for(var g=0;g<3;g++){h3+='<div class="pc-grp">'+names[2][g].split(' ')[0]+' 아래 3명</div><div class="pc-cols">';for(var j=0;j<3;j++)h3+=node(3,g*3+j);h3+='</div>'}
+      document.getElementById('pc-s3').innerHTML=h3;
+      document.querySelectorAll('#p-calc input[data-k]').forEach(function(el){
+        var v=st.v[el.dataset.k]; if(v!==undefined)el.value=v;
+        el.oninput=function(){st.v[el.dataset.k]=el.value;save();calc()};
       });
-      document.getElementById('pc-s'+stage).innerHTML=h;
     }
     function ev(stage,i){
-      var id=stage+'_'+i, o=stage===1?val('my'):val(id+'_o'), p=val(id+'_p'), l=val(id+'_l');
-      var done=(o!==null)&&(p!==null)&&(l!==null);
+      var id=stage+'_'+i, k=(stage===1)?'my':id+'_o';
+      var o=(stage===1)?num(k):100,p=num(id+'_p'),l=num(id+'_l'), empty=((stage===1?o:null)===null&&p===null&&l===null);
       o=o||0;p=p||0;l=l||0;
-      var needO=Math.max(0,100-o), needL=Math.max(0,300-l), needAny=Math.max(0,500-(p+needL));
-      return {lb:labels[stage][i],stage:stage,done:done,ok:o>=100&&p>=500&&l>=300,needO:needO,needL:needL,needAny:needAny,o:o,p:p,l:l};
+      return {stage:stage,id:id,lb:names[stage][i],empty:empty,p:p,l:l,ok:o>=100&&p>=500&&l>=300,
+        needO:Math.max(0,100-o),needL:Math.max(0,300-l),needAny:Math.max(0,500-(p+Math.max(0,300-l)))};
+    }
+    function parts(x){
+      var a=[];
+      if(x.needO>0.005)a.push('본인 <span class="l">LRP '+f(x.needO)+'PV</span> 더');
+      if(x.needL>0.005||x.needAny>0.005){
+        var b=[];if(x.needL>0.005)b.push('<span class="l">LRP '+f(x.needL)+'PV</span>');
+        if(x.needAny>0.005)b.push('<span class="g">일반·LRP '+f(x.needAny)+'PV</span>');
+        a.push('아래 팀에 '+b.join(' + ')+' 더');
+      }
+      return a;
     }
     function calc(){
       var t=parseInt(st.t,10), all=[];
-      for(var s=1;s<=t;s++){labels[s].forEach(function(_,i){all.push(ev(s,i))})}
+      for(var s=1;s<=t;s++)names[s].forEach(function(_,i){all.push(ev(s,i))});
+      document.querySelectorAll('#pc-chips .pc-chip').forEach(function(c){c.classList.toggle('on',c.dataset.t===String(t))});
       document.getElementById('pc-c2').style.display=t>=2?'':'none';
       document.getElementById('pc-c3').style.display=t>=3?'':'none';
-      var fails=all.filter(function(x){return !x.ok});
-      var blank=all.filter(function(x){return !x.done}).length;
+      all.forEach(function(x){
+        var el=document.getElementById('pci-'+x.id); if(!el)return;
+        var badge=el.querySelector('.pc-badge'), note=el.querySelector('.pc-note');
+        el.classList.remove('ok','bad','wait');
+        var nn=Math.min(Math.max(x.p-x.l,0),200), ll=Math.min(x.l,500-nn);
+        el.querySelector('.pc-seg .n').style.width=(nn/5)+'%'; el.querySelector('.pc-seg .l').style.width=(ll/5)+'%';
+        el.querySelector('.pc-podtxt').innerHTML='<b>'+f(nn+ll)+'</b> Pod of 500';
+        if(x.empty){el.classList.add('wait');badge.textContent='입력 대기';note.innerHTML='';}
+        else if(x.ok){el.classList.add('ok');badge.textContent='✅ 합격';note.innerHTML='조건을 모두 채웠어요';}
+        else{el.classList.add('bad');badge.textContent='채울 것 있음';note.innerHTML=parts(x).join('<br>');}
+      });
+      var passed=all.filter(function(x){return x.ok}).length, total=all.length;
+      var filled=all.filter(function(x){return !x.empty}).length;
+      var reached=0;for(var s2=1;s2<=t;s2++){if(all.filter(function(x){return x.stage===s2}).every(function(x){return x.ok}))reached=s2;else break}
       var res=document.getElementById('pc-res');
-      if(blank===all.length){res.innerHTML='숫자를 넣으면 결과가 여기에 나와요.';document.getElementById('pc-todo').innerHTML='';return;}
-      var reached=0; for(var s2=1;s2<=t;s2++){ if(all.filter(function(x){return x.stage===s2}).every(function(x){return x.ok})) reached=s2; else break; }
-      res.innerHTML=fails.length===0&&blank===0?'🎉 목표 '+t+'단계 조건이 모두 충족돼요':'지금 기준 '+reached+'단계까지 충족 · 목표 '+t+'단계까지 <b>'+fails.length+'곳</b>이 더 필요해요'+(blank?' <span class="small" style="color:#777">(빈 칸 '+blank+'곳은 0으로 계산했어요)</span>':'');
-      var li=fails.map(function(x){
-        var parts=[];
-        if(x.needO>0.005) parts.push('<b>'+x.lb+'</b> 계정 본인 <span class="l">LRP '+f(x.needO)+'PV</span>');
-        if(x.needL>0.005||x.needAny>0.005){
-          var a=[]; if(x.needL>0.005)a.push('<span class="l">LRP '+f(x.needL)+'PV</span>'); if(x.needAny>0.005)a.push('<span class="g">일반·LRP 어느 것이든 '+f(x.needAny)+'PV</span>');
-          parts.push('<b>'+x.lb+'</b> 1대 팀 합산에 '+a.join(' + ')+' 더');
-        }
-        return '<li>['+x.stage+'단계] '+parts.join(' · ')+'</li>';
-      }).join('');
-      document.getElementById('pc-todo').innerHTML=li?'<div class="pc-todo"><b>채울 것</b><ul>'+li+'</ul><div class="small" style="color:#777;margin-top:4px">팀 합산은 그 팀의 어느 계정에 채워도 돼요. LRP 표시는 반드시 LRP 주문이어야 하는 몫이고, 일반 표시는 일반·등록 주문도 인정되는 몫이에요.</div></div>':'';
-      // 합격/불합격 표시
-      document.querySelectorAll('#p-calc .pc-row b').forEach(function(b){b.className=''});
+      document.getElementById('pc-barfill').style.width=(passed/total*100)+'%';
+      if(!filled){res.innerHTML='👇 그림의 칸에 숫자를 넣어 보세요';document.getElementById('pc-todo').innerHTML='';document.getElementById('pc-todobox').style.display='none';return;}
+      res.innerHTML=passed===total?'🎉 목표 '+t+'단계 조건을 모두 채웠어요':'합격 '+passed+' / '+total+'곳 · 지금 '+reached+'단계까지 충족';
+      document.getElementById('pc-todobox').style.display='';document.getElementById('pc-todo').innerHTML=all.filter(function(x){return !x.empty&&!x.ok}).map(function(x){return '<li>['+x.stage+'단계] <b>'+x.lb+'</b> — '+parts(x).join(' · ')+'</li>'}).join('')+
+        (filled<total?'<li style="color:#777;list-style:none;margin-left:-18px">아직 안 넣은 '+(total-filled)+'곳이 있어요</li>':'');
     }
-    function init(){
-      [1,2,3].forEach(rows);
-      document.getElementById('pc-target').value=st.t;
-      document.getElementById('pc-my').value=st.v.my===undefined?'':st.v.my;
-      document.querySelectorAll('#p-calc input[data-k]').forEach(function(el){var v=st.v[el.dataset.k]; if(v!==undefined)el.value=v});
-      var my2=document.getElementById('pc-my2'); if(my2) my2.value=st.v.my===undefined?'':st.v.my;
-      document.getElementById('pc-target').onchange=function(e){st.t=e.target.value;save();calc()};
-      document.getElementById('pc-my').oninput=function(e){st.v.my=e.target.value;var m=document.getElementById('pc-my2');if(m)m.value=e.target.value;save();calc()};
-      document.querySelectorAll('#p-calc input[data-k]').forEach(function(el){el.oninput=function(){st.v[el.dataset.k]=el.value;save();calc()}});
-      calc();
-    }
-    function save(){localStorage.setItem(KEY,JSON.stringify(st))}
-    init();
+    document.getElementById('pc-chips').onclick=function(e){var b=e.target.closest('.pc-chip');if(!b)return;st.t=b.dataset.t;save();calc()};
+    document.getElementById('pc-clear').onclick=function(){st.v={};save();build();calc()};
+    document.getElementById('pc-demo').onclick=function(){
+      st.t='2';st.v={my:'120','1_0_p':'540','1_0_l':'320','2_0_o':'110','2_0_p':'430','2_0_l':'250','2_1_o':'60','2_1_p':'520','2_1_l':'300','2_2_o':'130','2_2_p':'610','2_2_l':'400'};
+      save();build();calc();
+    };
+    build();calc();
   })();
   </script>
 </section>
