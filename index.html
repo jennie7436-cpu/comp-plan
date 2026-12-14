@@ -754,6 +754,15 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     <details><summary>숫자는 어디서 보나요?</summary>마이오피스 → 상세계보에서 해당 계정의 <b>이번 달 PV</b>와 <b>LRP PV</b>를 봐요. "1대 팀"은 그 계정 바로 아래(후원 1대) 회원들의 합이에요. 이번 달 안에 자동 결제될 LRP가 있으면 더해서 넣으세요.</details>
   </div>
 
+  <div class="card" id="pc-ai" style="margin-top:12px">
+    <b>🤖 클로드를 쓰시는 분은 자동으로 채울 수 있어요</b>
+    <p class="small" style="margin:6px 0 8px;color:#555">클로드(브라우저를 쓸 수 있는 환경)가 내 도테라 마이오피스를 읽어 숫자를 채워 줘요. ① 지시문 복사 → ② 로그인해 둔 브라우저가 있는 클로드에 붙여넣기 → ③ 클로드가 준 결과를 아래 칸에 붙여넣고 "채우기". 비밀번호는 클로드에게 알려 주지 마시고 직접 로그인만 해 두세요.</p>
+    <div class="pc-btns"><button class="btn sm" id="pc-copy">① 클로드 지시문 복사</button><span class="small" id="pc-copied" style="align-self:center;color:#16a34a"></span></div>
+    <textarea id="pc-paste" rows="4" placeholder="③ 클로드가 준 결과(JSON)를 여기에 붙여넣으세요" style="width:100%;margin-top:8px;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:14px;box-sizing:border-box"></textarea>
+    <div class="pc-btns" style="margin-top:6px"><button class="btn sm" id="pc-fill">③ 채우기</button><span class="small" id="pc-fillmsg" style="align-self:center"></span></div>
+    <details><summary>지시문 내용 보기 / 주의</summary><textarea id="pc-prompt" rows="9" readonly style="width:100%;margin-top:6px;padding:9px;border:1px solid #e5e7eb;border-radius:10px;font:inherit;font-size:13px;background:#f8fafc;box-sizing:border-box"></textarea><div class="small" style="margin-top:4px">클로드가 화면을 잘못 읽을 수 있어요. 채워진 숫자는 마이오피스와 한 번 맞춰 보세요. 이름과 숫자는 이 기기 브라우저에만 저장돼요.</div></details>
+  </div>
+
   <div class="pc-res" id="pc-resbox"><div class="pc-big" id="pc-res"></div><div class="pc-bar"><i id="pc-barfill"></i></div></div>
   <div class="card" id="pc-todobox" style="margin-bottom:12px"><b>채울 것</b><ul class="pc-todo" id="pc-todo"></ul></div>
 
@@ -850,6 +859,42 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     document.getElementById('pc-demo').onclick=function(){
       st.t='2';st.v={my:'120','1_0_p':'540','1_0_l':'320','2_0_o':'110','2_0_p':'430','2_0_l':'250','2_1_o':'60','2_1_p':'520','2_1_l':'300','2_2_o':'130','2_2_p':'610','2_2_l':'400'};
       save();build();calc();
+    };
+    var PROMPT=['내 도테라 마이오피스(내가 이미 로그인해 둔 브라우저 화면)에서 이번 달 파워 오브 쓰리 현황을 읽어서, 아래 형식의 JSON 한 덩어리만 답해 줘. 비밀번호는 절대 입력하지 말고, 내가 로그인한 화면만 사용해.',
+      '',
+      '뜻:',
+      '- my = 내 이번 달 LRP PV (본인 주문 중 LRP 금액)',
+      '- s1 = 내 바로 아래(후원 1대) 회원 전체의 이번 달 PV 합계 p, 그중 LRP 합계 l',
+      '- s2 = 내 바로 아래(후원 1대) 회원 중 Pod가 큰 3명. s3 = 그 3명 각자의 바로 아래(후원 1대) 회원 중 Pod가 큰 3명(그룹별 3명씩).',
+      '- 각 사람의 p = 그 사람 바로 아래(후원 1대) 회원들의 이번 달 PV 합계, l = 그중 LRP PV 합계. (일반 주문 포함 전체가 p, 그중 LRP만 l)',
+      '- n = 알아볼 수 있는 이름만(회원번호는 쓰지 마). 읽을 수 없는 값은 null.',
+      '',
+      '형식(이 모양 그대로, 설명 없이 JSON만):',
+      '{"v":"po3calc","my":0,"s1":{"p":0,"l":0},"s2":[{"n":"","p":0,"l":0},{"n":"","p":0,"l":0},{"n":"","p":0,"l":0}],"s3":[[{"n":"","p":0,"l":0},{"n":"","p":0,"l":0},{"n":"","p":0,"l":0}],[{"n":"","p":0,"l":0},{"n":"","p":0,"l":0},{"n":"","p":0,"l":0}],[{"n":"","p":0,"l":0},{"n":"","p":0,"l":0},{"n":"","p":0,"l":0}]]}'].join('\n');
+    document.getElementById('pc-prompt').value=PROMPT;
+    document.getElementById('pc-copy').onclick=function(){
+      var m=document.getElementById('pc-copied');
+      function ok(){m.textContent='복사했어요. 클로드에 붙여넣으세요'}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PROMPT).then(ok,function(){var a=document.getElementById('pc-prompt');a.select();document.execCommand('copy');ok()})}
+      else{var a=document.getElementById('pc-prompt');a.select();document.execCommand('copy');ok()}
+    };
+    function numv(x){if(x===null||x===undefined||x==='')return '';var n=parseFloat(x);return isNaN(n)||n<0?'':String(Math.round(n*100)/100)}
+    document.getElementById('pc-fill').onclick=function(){
+      var msg=document.getElementById('pc-fillmsg'),raw=document.getElementById('pc-paste').value,a=raw.indexOf('{'),b=raw.lastIndexOf('}'),d;
+      try{d=JSON.parse(raw.slice(a,b+1))}catch(e){msg.style.color='#dc2626';msg.textContent='결과를 읽지 못했어요. 클로드가 준 JSON 전체를 붙여넣었는지 확인해 주세요';return}
+      if(!d||d.v!=='po3calc'){msg.style.color='#dc2626';msg.textContent='이 계산기용 결과가 아니에요 (v: po3calc 가 없어요)';return}
+      var v={},cnt=0,tt=1;
+      function put(k,val){var s=numv(val);if(s!==''){v[k]=s;cnt++}}
+      function nm(k,val){if(typeof val==='string'&&val.trim()){v[k]=val.trim().slice(0,12)}}
+      put('my',d.my);
+      (d.s2||[]).slice(0,3).forEach(function(x,i){if(!x)return;tt=2;nm('n_2_'+i,x.n);put('2_'+i+'_p',x.p);put('2_'+i+'_l',x.l)});
+      (d.s3||[]).slice(0,3).forEach(function(g,gi){(g||[]).slice(0,3).forEach(function(x,j){if(!x)return;tt=3;var i=gi*3+j;nm('n_3_'+i,x.n);put('3_'+i+'_p',x.p);put('3_'+i+'_l',x.l)})});
+      /* 1단계 칸: 내 1대 전체 합산은 2단계 3명 합이 아니라 별도라서 클로드가 주면 사용 */
+      if(d.s1){put('1_0_p',d.s1.p);put('1_0_l',d.s1.l)}
+      if(!cnt){msg.style.color='#dc2626';msg.textContent='채울 숫자가 없어요';return}
+      st.v=v;st.t=String(tt);save();build();calc();
+      msg.style.color='#16a34a';msg.textContent='숫자 '+cnt+'개를 채웠어요. 마이오피스와 한 번 맞춰 보세요';
+      document.getElementById('pc-resbox').scrollIntoView({behavior:'smooth',block:'center'});
     };
     build();calc();
   })();
