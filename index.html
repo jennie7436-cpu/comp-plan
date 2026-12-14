@@ -755,8 +755,8 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     }
     function build(){
       document.getElementById('pc-s1').innerHTML='<div class="pc-cols one">'+node(1,0)+'</div>';
-      var h2='<div class="pc-cols">';for(var i=0;i<3;i++)h2+=node(2,i);document.getElementById('pc-s2').innerHTML=h2+'</div>';
-      var h3='';for(var g=0;g<3;g++){h3+='<div class="pc-grp">'+names[2][g].split(' ')[0]+' 아래 3명</div><div class="pc-cols">';for(var j=0;j<3;j++)h3+=node(3,g*3+j);h3+='</div>'}
+      var h2='<div class="pc-grp" id="pc-g2" style="margin:0">내 아래 3명 <span class="pc-gb"></span></div><div class="pc-cols">';for(var i=0;i<3;i++)h2+=node(2,i);document.getElementById('pc-s2').innerHTML=h2+'</div>';
+      var h3='';for(var g=0;g<3;g++){h3+='<div class="pc-grp" id="pc-g3_'+g+'">'+names[2][g].split(' ')[0]+' 아래 3명 <span class="pc-gb"></span></div><div class="pc-cols">';for(var j=0;j<3;j++)h3+=node(3,g*3+j);h3+='</div>'}
       document.getElementById('pc-s3').innerHTML=h3;
       document.querySelectorAll('#p-calc input[data-k]').forEach(function(el){
         var v=st.v[el.dataset.k]; if(v!==undefined)el.value=v;
@@ -794,9 +794,13 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
         el.querySelector('.pc-seg .n').style.width=(nn/5)+'%'; el.querySelector('.pc-seg .l').style.width=(ll/5)+'%';
         el.querySelector('.pc-podtxt').innerHTML='<b>'+f(nn+ll)+'</b> Pod of 500';
         if(x.empty){el.classList.add('wait');badge.textContent='입력 대기';note.innerHTML='';}
-        else if(x.ok){el.classList.add('ok');badge.textContent='✅ 합격';note.innerHTML='조건을 모두 채웠어요';}
+        else if(x.ok){el.classList.add('ok');badge.textContent='✅ 합격';note.innerHTML='✓ 지금 달성 <span style="color:#666">(Pod 여유 '+f(Math.min(Math.max(x.p-x.l,0),200)+x.l-500)+')</span>';}
         else{el.classList.add('bad');badge.textContent='채울 것 있음';note.innerHTML=parts(x).join('<br>');}
       });
+      function gb(id,list){var e=document.getElementById(id);if(!e)return;var b=e.querySelector('.pc-gb');if(!b)return;var n=list.filter(function(x){return x.ok}).length;
+        b.textContent=n+' / 3 달성';b.style.cssText='display:inline-block;margin-left:6px;font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px;color:#fff;background:'+(n>=3?'#16a34a':'#dc2626')}
+      gb('pc-g2',all.filter(function(x){return x.stage===2}));
+      for(var g=0;g<3;g++)gb('pc-g3_'+g,all.filter(function(x){return x.stage===3&&Math.floor(parseInt(x.id.split('_')[1],10)/3)===g}));
       var passed=all.filter(function(x){return x.ok}).length, total=all.length;
       var filled=all.filter(function(x){return !x.empty}).length;
       var reached=0;for(var s2=1;s2<=t;s2++){if(all.filter(function(x){return x.stage===s2}).every(function(x){return x.ok}))reached=s2;else break}
