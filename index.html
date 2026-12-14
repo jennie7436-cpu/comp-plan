@@ -712,6 +712,17 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     #p-calc .pc-seg .l{width:0;background:#5fb376}
     #p-calc .pc-seg .tick{position:absolute;left:40%;top:0;bottom:0;border-left:2px dotted #374151}
     #p-calc .pc-podtxt{font-size:13px;color:#555}
+    #p-calc .pc-gc{border:2px dashed #2f9fb3;border-radius:16px;padding:10px 10px 12px;margin-top:14px;background:#fcfeff}
+    #p-calc .pc-gc .pc-grp{margin:0 0 4px;text-align:left;font-size:15px;color:var(--ink)}
+    #p-calc .pc-row{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:10px;align-items:center;padding:8px 10px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:#fff}
+    #p-calc .pc-row.ok{background:#f0fdf4;border-color:#bbf7d0}
+    #p-calc .pc-row.bad{background:#fff7ed;border-color:#fed7aa}
+    #p-calc .pc-who{display:flex;flex-direction:column;align-items:center;gap:2px;color:#9ca3af;font-weight:800}
+    #p-calc .pc-row.ok .pc-who{color:#16a34a}#p-calc .pc-row.bad .pc-who{color:#dc2626}
+    #p-calc .pc-who b{color:var(--ink);font-size:14px}
+    #p-calc .pc-row .pc-seg{margin:0 0 3px}
+    #p-calc .pc-row .pc-note{text-align:left;margin-top:3px;font-size:12.5px}
+    @media(max-width:700px){#p-calc .pc-row{grid-template-columns:1fr 1fr}#p-calc .pc-row .pc-who{grid-column:1/3;flex-direction:row;justify-content:flex-start;gap:8px}#p-calc .pc-row .pc-st3{grid-column:1/3}}
     #p-calc .pc-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#666;margin-top:8px}
     #p-calc .pc-legend i{display:inline-block;width:24px;height:10px;border-radius:6px;vertical-align:middle;margin-right:4px}
   </style>
@@ -753,10 +764,16 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
         '<div class="pc-line"></div><div class="pc-box"><div class="pc-people">'+ppl(22)+ppl(22)+ppl(22)+'</div><div class="pc-ins2">'+inp(id+'_p','1대 합산 PV')+inp(id+'_l','그중 LRP')+'</div><div class="pc-seg"><span class="n"></span><span class="l"></span><i class="tick"></i></div><div class="pc-podtxt"></div><span class="pc-pill">500PV 그룹</span></div>'+
         '<div class="pc-note"></div></div>';
     }
+    function rowNode(stage,i){
+      var id=stage+'_'+i;
+      return '<div class="pc-row wait" id="pci-'+id+'"><div class="pc-who">'+ppl(30)+'<b>'+names[stage][i]+'</b><span class="pc-badge">입력 대기</span></div>'+
+        inp(id+'_p','1대 합산 PV')+inp(id+'_l','그중 LRP')+
+        '<div class="pc-st3"><div class="pc-seg"><span class="n"></span><span class="l"></span><i class="tick"></i></div><div class="pc-podtxt"></div><div class="pc-note"></div></div></div>';
+    }
     function build(){
       document.getElementById('pc-s1').innerHTML='<div class="pc-cols one">'+node(1,0)+'</div>';
       var h2='<div class="pc-grp" id="pc-g2" style="margin:0">내 아래 3명 <span class="pc-gb"></span></div><div class="pc-cols">';for(var i=0;i<3;i++)h2+=node(2,i);document.getElementById('pc-s2').innerHTML=h2+'</div>';
-      var h3='';for(var g=0;g<3;g++){h3+='<div class="pc-grp" id="pc-g3_'+g+'">'+names[2][g].split(' ')[0]+' 아래 3명 <span class="pc-gb"></span></div><div class="pc-cols">';for(var j=0;j<3;j++)h3+=node(3,g*3+j);h3+='</div>'}
+      var h3='';for(var g=0;g<3;g++){h3+='<div class="pc-gc"><div class="pc-grp" id="pc-g3_'+g+'">👤 2단계 '+names[2][g].split(' ')[0]+' 아래 3명 <span class="pc-gb"></span></div>';for(var j=0;j<3;j++)h3+=rowNode(3,g*3+j);h3+='</div>'}
       document.getElementById('pc-s3').innerHTML=h3;
       document.querySelectorAll('#p-calc input[data-k]').forEach(function(el){
         var v=st.v[el.dataset.k]; if(v!==undefined)el.value=v;
