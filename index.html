@@ -666,7 +666,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
 <section class="page" id="p-calc" style="--c:var(--po3)">
   <span class="kicker">그림에 숫자만 넣으면 계산해요</span>
   <h1>🧮 내 파워 오브 쓰리 점검</h1>
-  <p class="lead">위 그림 그대로예요. <b>사람 아이콘</b>에는 그 사람의 <b>본인 LRP</b>를, <b>점선 상자(500PV 그룹)</b>에는 그 사람 바로 아래 팀의 <b>합산 PV</b>와 <b>그중 LRP</b>를 넣으세요. 어느 계정에 얼마를 채울지, 꼭 LRP여야 하는지 일반 주문도 되는지 알려 드려요. 이름·번호는 받지 않고 숫자는 이 기기에만 저장돼요.</p>
+  <p class="lead">위 그림 그대로예요. <b>사람 아이콘</b>에는 그 사람의 <b>본인 LRP</b>를, <b>점선 상자(500PV 그룹)</b>에는 그 사람 바로 아래 팀의 <b>합산 PV</b>와 <b>그중 LRP</b>를 넣으세요. 어느 계정에 얼마를 채울지, 꼭 LRP여야 하는지 일반 주문도 되는지 알려 드려요. 이름은 헷갈리지 않게 적어 두는 칸이에요(선택). 이름과 숫자는 이 기기에만 저장되고 어디로도 보내지 않아요.</p>
   <style>
     #p-calc .pc-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
     #p-calc .pc-chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;text-align:left;line-height:1.3}
@@ -723,6 +723,21 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     #p-calc .pc-row .pc-seg{margin:0 0 3px}
     #p-calc .pc-row .pc-note{text-align:left;margin-top:3px;font-size:12.5px}
     @media(max-width:700px){#p-calc .pc-row{grid-template-columns:1fr 1fr}#p-calc .pc-row .pc-who{grid-column:1/3;flex-direction:row;justify-content:flex-start;gap:8px}#p-calc .pc-row .pc-st3{grid-column:1/3}}
+    #p-calc input.pc-nm{width:100%;max-width:150px;margin:0;padding:3px 6px;border:1px dashed #b6c2d0;border-radius:8px;font:inherit;font-size:14px;font-weight:800;text-align:center;background:#fff;color:var(--ink)}
+    #p-calc .pc-lcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;align-items:start}
+    @media(max-width:900px){#p-calc .pc-lcs{grid-template-columns:1fr}}
+    #p-calc .pc-lc{border:2px solid var(--line);border-radius:16px;padding:10px;background:#fcfeff}
+    #p-calc .pc-lc .pc-lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:15px;margin-bottom:6px}
+    #p-calc .pc-lc .pc-lh svg{color:#2f9fb3}
+    #p-calc .pc-mem{border:2px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;background:#fff}
+    #p-calc .pc-mem.ok{background:#f0fdf4;border-color:#bbf7d0}
+    #p-calc .pc-mem.bad{background:#fff7ed;border-color:#fed7aa}
+    #p-calc .pc-mh{display:flex;align-items:center;gap:6px;color:#9ca3af;margin-bottom:4px}
+    #p-calc .pc-mem.ok .pc-mh{color:#16a34a}#p-calc .pc-mem.bad .pc-mh{color:#dc2626}
+    #p-calc .pc-mh input.pc-nm{flex:1;max-width:none;text-align:left}
+    #p-calc .pc-mem .pc-ins2{gap:6px}
+    #p-calc .pc-mem .pc-seg{margin:8px 0 2px}
+    #p-calc .pc-mem .pc-note{text-align:left;margin-top:2px;font-size:12.5px;min-height:0}
     #p-calc .pc-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#666;margin-top:8px}
     #p-calc .pc-legend i{display:inline-block;width:24px;height:10px;border-radius:6px;vertical-align:middle;margin-right:4px}
   </style>
@@ -744,7 +759,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
 
   <div class="card pc-st" id="pc-c1"><h2>② 1단계 · 나</h2><p class="sub">내가 매달 100PV LRP + <b>내 1대 전체</b>가 합쳐서 500Pod(일반 주문은 200PV까지만 인정 → LRP 300 이상)</p><div id="pc-s1"></div></div>
   <div class="card pc-st" id="pc-c2" style="margin-top:12px"><h2>③ 2단계 · 내 아래 3명이 각자 합격</h2><p class="sub">내 1대 중 3명이 각자 "그 사람의 1대 전체 500Pod"를 채우면 돼요(마이오피스에서 Pod 큰 순서로 보여요)</p><div id="pc-s2"></div></div>
-  <div class="card pc-st" id="pc-c3" style="margin-top:12px"><h2>④ 3단계 · 그 아래 9명이 각자 합격</h2><p class="sub">②단계 3명 각자의 1대 중 3명(총 9명)도 같은 500Pod를 채우면 돼요</p><div id="pc-s3"></div></div>
+  <div class="card pc-st" id="pc-c3" style="margin-top:12px"><h2>④ 3단계 · 2단계 3명 각자의 아래 3명(총 9명)</h2><p class="sub">②단계 3명 각자의 1대 중 3명도 같은 500Pod를 채우면 돼요. 카드 한 장이 2단계 한 사람이고, 그 안의 3명이 아래 사람이에요.</p><div id="pc-s3"></div></div>
 
   <p class="small" style="color:#777;margin:10px 4px">합격 기준(마이오피스 파워오브쓰리 화면과 같아요): 1단계는 내 LRP 100PV 이상 + 내 1대 전체 500Pod(그중 LRP 300 이상, 일반 주문은 200PV까지 인정, 직접 추천 100PV 이상). 2·3단계는 해당 사람의 1대 전체가 각자 500Pod. 부스트(PGV)는 별도예요. 정확한 조건은 공식 가이드와 마이오피스를 기준으로 하세요.</p>
   <div class="next"><a class="btn ghost" href="#po3">← 파워 오브 쓰리 설명</a><a class="btn" href="#confuse">다음: 헷갈림 정리 →</a></div>
@@ -758,22 +773,23 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
     function save(){localStorage.setItem(KEY,JSON.stringify(st))}
     function ppl(sz){return '<svg viewBox="-14 -12 28 28" width="'+sz+'" height="'+sz+'" fill="currentColor" aria-hidden="true"><circle cy="-6" r="6.5"/><path d="M-13,15 Q-13,3 0,3 Q13,3 13,15Z"/></svg>'}
     function inp(k,lab){return '<label class="pc-f">'+lab+'<input type="number" min="0" step="0.01" inputmode="decimal" data-k="'+k+'" placeholder="PV"></label>'}
+    function label(stage,i){var n=(st.v['n_'+stage+'_'+i]||'').trim();return n||names[stage][i]}
     function node(stage,i){
       var id=stage+'_'+i, ok=(stage===1)?'my':id+'_o';
-      return '<div class="pc-node wait" id="pci-'+id+'"><div class="pc-me">'+ppl(46)+'<b>'+names[stage][i]+'</b><span class="pc-badge">입력 대기</span>'+(stage===1?inp(ok,'내 LRP (100 이상)'):'')+'</div>'+
+      return '<div class="pc-node wait" id="pci-'+id+'"><div class="pc-me">'+ppl(46)+(stage===1?'<b>'+names[1][0]+'</b>':'<input type="text" class="pc-nm" data-k="n_'+id+'" placeholder="'+names[stage][i]+' 이름(선택)" maxlength="12">')+'<span class="pc-badge">입력 대기</span>'+(stage===1?inp(ok,'내 LRP (100 이상)'):'')+'</div>'+
         '<div class="pc-line"></div><div class="pc-box"><div class="pc-people">'+ppl(22)+ppl(22)+ppl(22)+'</div><div class="pc-ins2">'+inp(id+'_p','1대 합산 PV')+inp(id+'_l','그중 LRP')+'</div><div class="pc-seg"><span class="n"></span><span class="l"></span><i class="tick"></i></div><div class="pc-podtxt"></div><span class="pc-pill">500PV 그룹</span></div>'+
         '<div class="pc-note"></div></div>';
     }
     function rowNode(stage,i){
       var id=stage+'_'+i;
-      return '<div class="pc-row wait" id="pci-'+id+'"><div class="pc-who">'+ppl(30)+'<b>'+names[stage][i]+'</b><span class="pc-badge">입력 대기</span></div>'+
-        inp(id+'_p','1대 합산 PV')+inp(id+'_l','그중 LRP')+
-        '<div class="pc-st3"><div class="pc-seg"><span class="n"></span><span class="l"></span><i class="tick"></i></div><div class="pc-podtxt"></div><div class="pc-note"></div></div></div>';
+      return '<div class="pc-mem wait" id="pci-'+id+'"><div class="pc-mh">'+ppl(24)+'<input type="text" class="pc-nm" data-k="n_'+id+'" placeholder="'+names[stage][i]+' 이름(선택)" maxlength="12"><span class="pc-badge">입력 대기</span></div>'+
+        '<div class="pc-ins2">'+inp(id+'_p','1대 합산 PV')+inp(id+'_l','그중 LRP')+'</div>'+
+        '<div class="pc-seg"><span class="n"></span><span class="l"></span><i class="tick"></i></div><div class="pc-podtxt"></div><div class="pc-note"></div></div>';
     }
     function build(){
       document.getElementById('pc-s1').innerHTML='<div class="pc-cols one">'+node(1,0)+'</div>';
       var h2='<div class="pc-grp" id="pc-g2" style="margin:0">내 아래 3명 <span class="pc-gb"></span></div><div class="pc-cols">';for(var i=0;i<3;i++)h2+=node(2,i);document.getElementById('pc-s2').innerHTML=h2+'</div>';
-      var h3='';for(var g=0;g<3;g++){h3+='<div class="pc-gc"><div class="pc-grp" id="pc-g3_'+g+'">👤 2단계 '+names[2][g].split(' ')[0]+' 아래 3명 <span class="pc-gb"></span></div>';for(var j=0;j<3;j++)h3+=rowNode(3,g*3+j);h3+='</div>'}
+      var h3='<div class="pc-lcs">';for(var g=0;g<3;g++){h3+='<div class="pc-lc"><div class="pc-lh" id="pc-g3_'+g+'">'+ppl(26)+'<span class="pc-ln"></span> <span class="pc-gb"></span></div>';for(var j=0;j<3;j++)h3+=rowNode(3,g*3+j);h3+='</div>'}h3+='</div>';
       document.getElementById('pc-s3').innerHTML=h3;
       document.querySelectorAll('#p-calc input[data-k]').forEach(function(el){
         var v=st.v[el.dataset.k]; if(v!==undefined)el.value=v;
@@ -784,7 +800,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
       var id=stage+'_'+i, k=(stage===1)?'my':id+'_o';
       var o=(stage===1)?num(k):100,p=num(id+'_p'),l=num(id+'_l'), empty=((stage===1?o:null)===null&&p===null&&l===null);
       o=o||0;p=p||0;l=l||0;
-      return {stage:stage,id:id,lb:names[stage][i],empty:empty,p:p,l:l,ok:o>=100&&p>=500&&l>=300,
+      return {stage:stage,id:id,lb:label(stage,i),empty:empty,p:p,l:l,ok:o>=100&&p>=500&&l>=300,
         needO:Math.max(0,100-o),needL:Math.max(0,300-l),needAny:Math.max(0,500-(p+Math.max(0,300-l)))};
     }
     function parts(x){
@@ -816,6 +832,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;font-size:12.5px;color
       });
       function gb(id,list){var e=document.getElementById(id);if(!e)return;var b=e.querySelector('.pc-gb');if(!b)return;var n=list.filter(function(x){return x.ok}).length;
         b.textContent=n+' / 3 달성';b.style.cssText='display:inline-block;margin-left:6px;font-size:12px;font-weight:800;border-radius:999px;padding:1px 10px;color:#fff;background:'+(n>=3?'#16a34a':'#dc2626')}
+      for(var q=0;q<3;q++){var ln=document.querySelector('#pc-g3_'+q+' .pc-ln');if(ln)ln.textContent=label(2,q)+' 아래 3명'}
       gb('pc-g2',all.filter(function(x){return x.stage===2}));
       for(var g=0;g<3;g++)gb('pc-g3_'+g,all.filter(function(x){return x.stage===3&&Math.floor(parseInt(x.id.split('_')[1],10)/3)===g}));
       var passed=all.filter(function(x){return x.ok}).length, total=all.length;
